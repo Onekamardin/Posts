@@ -24,12 +24,6 @@ object WallService {
         nextId = 1
     }
 
-    fun delete(id: Int): Boolean {
-        val index = posts.indexOfFirst { it.id == id }
-        if (index == -1) return false
-        posts = posts.filterIndexed { i, _ -> i != index }.toTypedArray()
-        return true
-    }
 
 
     fun getById(id: Int): Post? = posts.find { it.id == id }
