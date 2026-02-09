@@ -11,21 +11,23 @@ class WallServiceTest {
         WallService.clear()
     }
 
+
     @Test
     fun testAdd_postIdNotZero() {
         val post = Post(
             id = 0,
             ownerId = 1,
-            text = "Тест добавления поста",
-            markedAsAds = false,
+            text = null,
+            markedAsAds = null,
             isPinned = false,
             isFavorite = false,
             canEdit = true,
             canDelete = true,
-            likes = Likes(),
-            comments = Comments(),
+            likes = null,
+            comments = null,
             reposts = Reposts(),
-            postType = "post"
+            postType = "post",
+            attachments = null
         )
 
         val result = WallService.add(post)
@@ -46,47 +48,52 @@ class WallServiceTest {
             likes = Likes(),
             comments = Comments(),
             reposts = Reposts(),
-            postType = "post"
+            postType = "post",
+            attachments = null
         )
         val saved = WallService.add(original)
 
         val update = Post(
             id = saved?.id ?: 0,
             ownerId = 1,
-            text = "Обновлённый текст",
+            text = null,
             markedAsAds = true,
             isPinned = true,
             isFavorite = false,
             canEdit = false,
             canDelete = false,
-            likes = Likes(count = 10, userLikes = true),
-            comments = Comments(count = 5, canPost = true, groupsCanPost = false),
+            likes = null,
+            comments = null,
             reposts = Reposts(count = 3, userReposted = false),
-            postType = "repost"
+            postType = "repost",
+            attachments = null
         )
 
         val result = WallService.update(update)
         assertTrue(result)
     }
 
+
     @Test
     fun testUpdate_nonExistingPost_returnsFalse() {
         val fakePost = Post(
             id = 999,
             ownerId = 1,
-            text = "Не существующий пост",
-            markedAsAds = false,
+            text = null,
+            markedAsAds = null,
             isPinned = false,
             isFavorite = false,
             canEdit = true,
             canDelete = true,
-            likes = Likes(),
-            comments = Comments(),
+            likes = null,
+            comments = null,
             reposts = Reposts(),
-            postType = "post"
+            postType = "post",
+            attachments = null
         )
 
         val result = WallService.update(fakePost)
         assertFalse(result)
     }
+
 }
