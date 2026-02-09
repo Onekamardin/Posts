@@ -17,15 +17,15 @@ fun main() {
 
     val post2 = Post(id = 0,
         ownerId = 456,
-        text = null,  // текст отсутствует
-        markedAsAds = null,  // не указано, реклама ли это
+        text = null,
+        markedAsAds = null,
         isPinned = true,
         isFavorite = true,
         canEdit = false,
         canDelete = false,
-        likes = null,  // лайки не указаны
-        comments = null,  // комментарии не указаны
-        reposts = Reposts(),  // пустые репосты
+        likes = null,
+        comments = null,
+        reposts = Reposts(),
         postType = "story")
     val savedPost2 = WallService.add(post2)
     println("Добавлен пост: $savedPost2")

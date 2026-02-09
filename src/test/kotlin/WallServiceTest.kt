@@ -17,14 +17,14 @@ class WallServiceTest {
         val post = Post(
             id = 0,
             ownerId = 1,
-            text = null,                   // было "Тест добавления поста"
-            markedAsAds = null,           // было false
+            text = null,
+            markedAsAds = null,
             isPinned = false,
             isFavorite = false,
             canEdit = true,
             canDelete = true,
-            likes = null,                 // было Likes()
-            comments = null,               // было Comments()
+            likes = null,
+            comments = null,
             reposts = Reposts(),
             postType = "post"
         )
@@ -54,13 +54,13 @@ class WallServiceTest {
         val update = Post(
             id = saved?.id ?: 0,
             ownerId = 1,
-            text = null,                     // обновляем на null
+            text = null,
             markedAsAds = true,
             isPinned = true,
             isFavorite = false,
             canEdit = false,
             canDelete = false,
-            likes = null,                  // обновляем на null
+            likes = null,
             comments = null,
             reposts = Reposts(count = 3, userReposted = false),
             postType = "repost"
