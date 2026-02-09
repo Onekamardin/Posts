@@ -11,19 +11,20 @@ class WallServiceTest {
         WallService.clear()
     }
 
+
     @Test
     fun testAdd_postIdNotZero() {
         val post = Post(
             id = 0,
             ownerId = 1,
-            text = "Тест добавления поста",
-            markedAsAds = false,
+            text = null,
+            markedAsAds = null,
             isPinned = false,
             isFavorite = false,
             canEdit = true,
             canDelete = true,
-            likes = Likes(),
-            comments = Comments(),
+            likes = null,
+            comments = null,
             reposts = Reposts(),
             postType = "post"
         )
@@ -53,14 +54,14 @@ class WallServiceTest {
         val update = Post(
             id = saved?.id ?: 0,
             ownerId = 1,
-            text = "Обновлённый текст",
+            text = null,
             markedAsAds = true,
             isPinned = true,
             isFavorite = false,
             canEdit = false,
             canDelete = false,
-            likes = Likes(count = 10, userLikes = true),
-            comments = Comments(count = 5, canPost = true, groupsCanPost = false),
+            likes = null,
+            comments = null,
             reposts = Reposts(count = 3, userReposted = false),
             postType = "repost"
         )
@@ -69,19 +70,20 @@ class WallServiceTest {
         assertTrue(result)
     }
 
+
     @Test
     fun testUpdate_nonExistingPost_returnsFalse() {
         val fakePost = Post(
             id = 999,
             ownerId = 1,
-            text = "Не существующий пост",
-            markedAsAds = false,
+            text = null,
+            markedAsAds = null,
             isPinned = false,
             isFavorite = false,
             canEdit = true,
             canDelete = true,
-            likes = Likes(),
-            comments = Comments(),
+            likes = null,
+            comments = null,
             reposts = Reposts(),
             postType = "post"
         )
@@ -89,4 +91,5 @@ class WallServiceTest {
         val result = WallService.update(fakePost)
         assertFalse(result)
     }
+
 }

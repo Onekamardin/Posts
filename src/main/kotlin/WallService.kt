@@ -2,12 +2,14 @@ object WallService {
     private var posts = emptyArray<Post>()
     private var nextId = 1
 
+
     fun add(post: Post): Post? {
         val newPost = post.copy(id = nextId)
         posts = posts.plus(newPost)
         nextId++
         return newPost
     }
+
 
     fun update(post: Post): Boolean {
         for (i in posts.indices) {
