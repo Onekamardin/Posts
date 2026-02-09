@@ -11,6 +11,7 @@ class WallServiceTest {
         WallService.clear()
     }
 
+
     @Test
     fun testAdd_postIdNotZero() {
         val post = Post(
