@@ -10,5 +10,6 @@ data class Post(
     val likes: Likes?,
     val comments: Comments?,
     val reposts: Reposts,
-    val postType: String
+    val postType: String,
+    val attachments: Array<Attachment>? = null
 )

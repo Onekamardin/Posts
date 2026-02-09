@@ -1,38 +1,35 @@
 fun main() {
-    val post1 = Post(
+    val photo = Photo(1, 100, "https://vk.com/photo130", "https://vk.com/photo604")
+    val video = Video(2, 100, "Весёлое видео", 120)
+
+    val photoAttachment = PhotoAttachment(photo = photo)
+    val videoAttachment = VideoAttachment(video = video)
+
+    val post = Post(
         id = 0,
-        ownerId = 123,
-        text = "Привет, мир!",
-        markedAsAds = false,
+        ownerId = 100,
+        text = "Пост с фото и видео!",
+        markedAsAds = null,
         isPinned = false,
         isFavorite = false,
         canEdit = true,
         canDelete = true,
-        likes = Likes(count = 42, userLikes = true),
-        comments = Comments(count = 15, canPost = true, groupsCanPost = false),
-        reposts = Reposts(count = 5, userReposted = false),
-        postType = "post")
-    val savedPost1 = WallService.add(post1)
-    println("Добавлен пост: $savedPost1")
-
-    val post2 = Post(id = 0,
-        ownerId = 456,
-        text = null,
-        markedAsAds = null,
-        isPinned = true,
-        isFavorite = true,
-        canEdit = false,
-        canDelete = false,
         likes = null,
         comments = null,
         reposts = Reposts(),
-        postType = "story")
-    val savedPost2 = WallService.add(post2)
-    println("Добавлен пост: $savedPost2")
+        postType = "post",
+        attachments = arrayOf(photoAttachment, videoAttachment)
+    )
 
-    val updatedPost = savedPost1?.copy(text = "Обновлённый текст!")
-    val isUpdated = WallService.update(updatedPost!!)
-    println("Пост обновлён: $isUpdated")
+    val addedPost = WallService.add(post)
+    println("Пост добавлен с ID: ${addedPost?.id}")
 
-
+    val retrievedPost = WallService.getById(addedPost?.id ?: 0)
+    retrievedPost?.attachments?.forEach { attachment ->
+        when (attachment) {
+            is PhotoAttachment -> println("Фото: ${attachment.photo.photo604}")
+            is VideoAttachment -> println("Видео: ${attachment.video.title}")
+            else -> println("Другое вложение: ${attachment.type}")
+        }
+    }
 }

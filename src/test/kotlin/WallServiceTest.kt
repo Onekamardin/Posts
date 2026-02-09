@@ -26,7 +26,8 @@ class WallServiceTest {
             likes = null,
             comments = null,
             reposts = Reposts(),
-            postType = "post"
+            postType = "post",
+            attachments = null
         )
 
         val result = WallService.add(post)
@@ -47,7 +48,8 @@ class WallServiceTest {
             likes = Likes(),
             comments = Comments(),
             reposts = Reposts(),
-            postType = "post"
+            postType = "post",
+            attachments = null
         )
         val saved = WallService.add(original)
 
@@ -63,7 +65,8 @@ class WallServiceTest {
             likes = null,
             comments = null,
             reposts = Reposts(count = 3, userReposted = false),
-            postType = "repost"
+            postType = "repost",
+            attachments = null
         )
 
         val result = WallService.update(update)
@@ -85,7 +88,8 @@ class WallServiceTest {
             likes = null,
             comments = null,
             reposts = Reposts(),
-            postType = "post"
+            postType = "post",
+            attachments = null
         )
 
         val result = WallService.update(fakePost)
